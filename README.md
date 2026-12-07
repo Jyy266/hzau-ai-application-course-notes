@@ -8,6 +8,13 @@
 
 浏览器中的数据会自动保存在本机。正式题库请定期使用“教师工作台 → 导出当前课程包”备份。
 
+## 在线访问
+
+- GitHub 仓库：<https://github.com/Jyy266/hzau-ai-application-course-notes>
+- GitHub Pages：<https://jyy266.github.io/hzau-ai-application-course-notes/>
+
+项目通过 `main` 分支根目录直接部署到 GitHub Pages，不需要额外构建命令。
+
 ## 已包含的功能
 
 - **章节学习笔记**：按老师实际授课顺序记录课堂内容，并支持个人摘录。
