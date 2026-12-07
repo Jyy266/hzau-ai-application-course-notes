@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "title": "人工智能应用",
+    "subtitle": "课堂笔记与考试题库",
+    "term": "2026 秋季学期",
+    "instructor": "任课教师",
+    "description": "请在这里填写课程简介。",
+    "version": "1.0",
+    "lastUpdated": "2026-12-07"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "order": 1,
+      "title": "示例章节",
+      "theme": "本章主题",
+      "summary": "用一两句话概括本章解决的问题和核心结论。",
+      "lectureDate": "2026-09-01",
+      "source": "第 1 次课 · 课件 1–12 页",
+      "objectives": [
+        "学完本章能够解释一个核心概念",
+        "学完本章能够完成一个应用任务"
+      ],
+      "sections": [
+        {
+          "title": "课堂主线",
+          "content": [
+            "第一段课堂内容。",
+            "第二段课堂内容。"
+          ],
+          "example": "老师补充的案例或例题。"
+        },
+        {
+          "title": "核心方法",
+          "content": [
+            "核心方法、步骤或公式说明。"
+          ]
+        }
+      ],
+      "keyPoints": [
+        "必须掌握的关键结论"
+      ],
+      "pitfalls": [
+        "最容易混淆或被忽略的问题"
+      ],
+      "activities": [
+        "课堂任务或课后练习"
+      ],
+      "keywords": [
+        "知识点一",
+        "知识点二"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "chapterId": "ch01",
+      "type": "single",
+      "difficulty": "easy",
+      "score": 5,
+      "stem": "示例单选题题干？",
+      "options": [
+        "选项 A",
+        "选项 B",
+        "选项 C",
+        "选项 D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "答案解析。",
+      "knowledgePoints": [
+        "知识点一"
+      ],
+      "rubric": "",
+      "quality": 3,
+      "source": "第 1 次课"
+    },
+    {
+      "id": "q002",
+      "chapterId": "ch01",
+      "type": "short",
+      "difficulty": "hard",
+      "score": 10,
+      "stem": "示例简答题题干？",
+      "options": [],
+      "answer": "参考答案。",
+      "explanation": "命题意图和常见错误。",
+      "knowledgePoints": [
+        "知识点二"
+      ],
+      "rubric": "核心概念 4 分；结合案例 4 分；结论完整 2 分。",
+      "quality": 3,
+      "source": "第 1 次课"
+    }
+  ]
+}

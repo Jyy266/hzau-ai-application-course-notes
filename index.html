@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="华中农业大学高春辉老师人工智能应用课程笔记、题库与组卷评测工作台"
+    />
+    <title>人工智能应用 · 高春辉老师课程笔记</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AI<sup>2</sup></div>
+          <div>
+            <strong>应用课程</strong>
+            <span>学习与评测工作台</span>
+          </div>
+        </div>
+
+        <div class="course-chip">
+          <span class="status-dot"></span>
+          <div>
+            <small>当前课程</small>
+            <strong id="sidebar-course-title">人工智能应用</strong>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-item active" type="button" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span><b>学习总览</b><small>进度与课程地图</small></span>
+          </button>
+          <button class="nav-item" type="button" data-view="notes">
+            <span class="nav-icon" aria-hidden="true">≡</span>
+            <span><b>章节笔记</b><small>重点、案例与实践</small></span>
+          </button>
+          <button class="nav-item" type="button" data-view="bank">
+            <span class="nav-icon" aria-hidden="true">◇</span>
+            <span><b>知识题库</b><small>筛选与质量评分</small></span>
+          </button>
+          <button class="nav-item" type="button" data-view="exam">
+            <span class="nav-icon" aria-hidden="true">✓</span>
+            <span><b>组卷考试</b><small>抽题、作答与评分</small></span>
+          </button>
+          <button class="nav-item" type="button" data-view="teacher">
+            <span class="nav-icon" aria-hidden="true">＋</span>
+            <span><b>教师工作台</b><small>内容、题目与批改</small></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="offline-badge">
+            <span aria-hidden="true">●</span>
+            数据保存在当前浏览器
+          </div>
+          <p>可离线使用。重要题库建议定期从教师工作台导出备份。</p>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="mobile-bar">
+          <button
+            class="icon-button menu-button"
+            id="menu-button"
+            type="button"
+            aria-label="打开导航"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+            <strong>人工智能应用</strong>
+          <button
+            class="icon-button"
+            type="button"
+            data-view="teacher"
+            aria-label="打开教师工作台"
+          >
+            ＋
+          </button>
+        </header>
+
+        <main id="app" class="content" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
