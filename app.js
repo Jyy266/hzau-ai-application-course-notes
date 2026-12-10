@@ -329,7 +329,7 @@
       <div class="section-heading">
         <div>
           <h2>课程地图</h2>
-          <p>仅展示已经确认的课堂内容，待补充信息不会当作老师讲授内容</p>
+          <p>三章内容围绕 AI 工具、API 与 GitHub 项目展开，配套知识点、练习和实践活动</p>
         </div>
         <div class="legend">
           <span><i></i>已完成</span>
@@ -381,8 +381,8 @@
         </div>
         <div class="panel">
           <p class="eyebrow">整理规则</p>
-          <h3>只收录已确认的课堂内容</h3>
-          <p class="small muted">章节笔记只记录高春辉老师已经讲授的内容。尚未提供的操作步骤、课堂案例和考试题不会自动补写；题库录入后再按质量评分抽题。</p>
+          <h3>从知识点到项目实践</h3>
+          <p class="small muted">章节笔记将核心概念、操作示例、实践任务与安全提醒组织在一起；题库可用于筛选、组卷和人工批改。</p>
           <div class="button-row">
             <button class="btn btn-secondary btn-sm" type="button" data-view="bank">检查题库</button>
             <button class="btn btn-secondary btn-sm" type="button" data-view="teacher">维护内容</button>
@@ -1305,8 +1305,8 @@
           </section>
 
           <div class="notice">
-            <strong>内容边界</strong><br />
-            当前项目只记录高春辉老师已经明确讲授的三节课信息。题库暂时为空；新增课堂内容和考试题目前应先确认老师是否讲过。
+            <strong>学习与实践建议</strong><br />
+            先阅读三章笔记，再用题库检验理解，最后通过 GitHub 发布、复查和继续完善项目。
           </div>
         </aside>
       </div>
