@@ -51,10 +51,15 @@ function Invoke-Cdp {
     do {
       $buffer = New-Object byte[] 65536
       $receiveSegment = [System.ArraySegment[byte]]::new($buffer)
-      $received = $Client.ReceiveAsync(
-        $receiveSegment,
-        [System.Threading.CancellationToken]::None
-      ).GetAwaiter().GetResult()
+      try {
+        $received = $Client.ReceiveAsync(
+          $receiveSegment,
+          [System.Threading.CancellationToken]::None
+        ).GetAwaiter().GetResult()
+      }
+      catch {
+        throw "Browser socket closed while handling CDP method '$Method': $($_.Exception.Message)"
+      }
       $stream.Write($buffer, 0, $received.Count)
     } while (-not $received.EndOfMessage)
 
@@ -94,7 +99,10 @@ try {
     -FilePath $edgePath `
     -ArgumentList @(
       "--headless=new",
+      "--no-sandbox",
       "--disable-gpu",
+      "--disable-gpu-compositing",
+      "--disable-features=Vulkan",
       "--no-first-run",
       "--no-default-browser-check",
       "--remote-debugging-port=$port",
@@ -138,8 +146,8 @@ try {
   if ([string]::IsNullOrWhiteSpace([string]$course.heading)) {
     throw "Overview did not render."
   }
-  if ($course.chapters -ne 3 -or $course.questions -ne 0) {
-    throw "Expected exactly 3 chapters and 0 unapproved questions."
+  if ($course.chapters -ne 3 -or $course.questions -ne 19) {
+    throw "Expected exactly 3 chapters and 19 course questions."
   }
   if ([string]::IsNullOrWhiteSpace([string]$course.instructor) -or
       [string]::IsNullOrWhiteSpace([string]$course.institution) -or
@@ -180,8 +188,8 @@ try {
   hasEmptyState: Boolean(document.querySelector('.empty-state'))
 })
 "@
-  if ($bank.questionCards -ne 0 -or -not $bank.hasEmptyState) {
-    throw "Question bank should be empty until content is approved."
+  if ($bank.questionCards -ne 19 -or $bank.hasEmptyState) {
+    throw "Question bank should contain the 19 bundled course questions."
   }
 
   Invoke-BrowserExpression -Client $socket -Expression @"
@@ -247,7 +255,6 @@ try {
     MobileScrollWidth = $mobile.scrollWidth
   } | Format-List
 
-  Invoke-Cdp -Client $socket -Method "Browser.close" | Out-Null
 }
 finally {
   if ($socket) {
@@ -264,7 +271,12 @@ finally {
       $resolvedProfile.StartsWith($resolvedTemp, [System.StringComparison]::OrdinalIgnoreCase) -and
       (Split-Path -Leaf $resolvedProfile) -like "codex-ai2-edge-*"
     ) {
-      Remove-Item -LiteralPath $resolvedProfile -Recurse -Force -ErrorAction SilentlyContinue
+      try {
+        Remove-Item -LiteralPath $resolvedProfile -Recurse -Force -ErrorAction Stop
+      }
+      catch {
+        Write-Verbose "Temporary browser profile could not be removed: $($_.Exception.Message)"
+      }
     }
   }
 }
